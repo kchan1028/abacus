@@ -107,6 +107,6 @@ Export is built with provisional columns, so no CPA answer blocks import or the 
 | K2 | Export format per account | Decided 2026-11-29: each bank's standard CSV; KC makes fabricated fixtures with the real header layout | Before import work | Import |
 | K3 | Which period is the sample | Open: pick per section 2.1, scanning card and checking statements together | Before the engineering design (it settles whether splits are in M1) | Exit checks; split scope |
 | K4 | Where Abacus runs and how M1 data is protected | Decided 2026-11-29: locally, with data only on KC's encrypted disk, excluded from disk backups, and a manual delete-everything step that also removes audit history; recorded in product.md D3. Retention-driven purge waits for C7 (M2) | — | — |
-| K5 | Command line or local screen for review and balance entry | Open: settle in the engineering design | Before reconciliation work | Reconciliation and review |
+| K5 | Command line or local screen for review and balance entry | Decided 2026-11-29: local screen ([ADR 0001](docs/decisions/0001-python-local-screen.md)) | — | — |
 
-Also blocking, recorded in [product.md](product.md#open-decisions): D2 (stack) blocks any code; D3 is resolved for M1 (see K4); its retention and purge part waits for C7 and blocks only M2 purge work.
+Recorded in [product.md](product.md#open-decisions): D2 (stack) is resolved by [ADR 0001](docs/decisions/0001-python-local-screen.md); D3 is resolved for M1 (see K4); its retention and purge part waits for C7 and blocks only M2 purge work.

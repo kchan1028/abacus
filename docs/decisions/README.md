@@ -40,11 +40,11 @@ Status: Proposed | Accepted | Rejected | Superseded by NNNN (<date>, <deciding r
 
 | ADR | Title | Status |
 |---|---|---|
-| | None yet | |
+| [0001](0001-python-local-screen.md) | Python standard library, local screen, eight modules | Accepted |
+| [0002](0002-local-sqlite-storage.md) | Local SQLite file outside the repository | Accepted |
 
 ## Decision backlog
 
 Decisions that need an ADR before the work that depends on them:
 
-- Technology stack ([D2](../../product.md#open-decisions))
-- Where tax data is stored and how it is protected ([D3](../../product.md#open-decisions))
+None open.
