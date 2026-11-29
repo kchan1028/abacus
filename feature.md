@@ -5,6 +5,7 @@ A one-page summary of what exists and what is planned. It summarizes [product.md
 | Feature | What it does | Status | Requirement |
 |---|---|---|---|
 | None built yet | Waits for the spec ([D1](product.md#open-decisions)) | Planned | [product.md](product.md#scope-of-the-first-release) |
+| M1 statement parser | Reads checking and card activity files and preserves original row references | Implemented | [M1 workflow](SPEC.md#22-workflow) |
 
 ## Planned features
 

@@ -10,6 +10,7 @@ This is the only roadmap. Requirements live in [product.md](product.md). Status 
 | Product spec and scope ([D1](product.md#open-decisions)) | Planned | |
 | Stack choice and ADR ([D2](product.md#open-decisions)) | Planned | |
 | Data storage decision ([D3](product.md#open-decisions)) | Planned | |
+| M1 statement formats | Implemented | [Parsing tests](tests/test_formats.py) |
 
 ## Delivery approach
 

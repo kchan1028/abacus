@@ -1,0 +1,10 @@
+Description		Fabricated activity
+Beginning balance as of 08/31/2026		5,000.00
+Total credits		2,500.00
+Total debits		-538.99
+Ending balance as of 09/30/2026		6,961.01
+
+Date	Description	Amount	Running Bal.
+08/31/2026	Beginning balance as of 08/31/2026		5,000.00
+09/02/2026	"Fixture payment, first installment"	2,500.00	7,500.00
+09/10/2026	Fixture withdrawal	-538.99	6,961.01
