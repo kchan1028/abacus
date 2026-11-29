@@ -6,13 +6,13 @@ Status: Implemented (adopted 2026-11-29). How changes to Abacus are tested, who 
 
 | Purpose | Command |
 |---|---|
-| Install | `Not set yet: stack pending (see product.md Open decisions)` |
-| Typecheck | `Not set yet: stack pending (see product.md Open decisions)` |
-| Tests for one file | `Not set yet: stack pending (see product.md Open decisions)` |
-| Full test suite | `Not set yet: stack pending (see product.md Open decisions)` |
-| Full check (predeployment) | `Not set yet: stack pending (see product.md Open decisions)` |
-| Browser tests for one file | `Not set yet: stack pending (see product.md Open decisions)` |
-| Full browser suite (predeployment) | `Not set yet: stack pending (see product.md Open decisions)` |
+| Install | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
+| Typecheck | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
+| Tests for one file | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
+| Full test suite | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
+| Full check (predeployment) | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
+| Browser tests for one file | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
+| Full browser suite (predeployment) | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
 | Relative links and heading anchors in tracked Markdown | `node scripts/check-doc-links.mjs` |
 
 ## 1. Pull request testing
@@ -28,7 +28,7 @@ A pull request tests what it changes, not the whole application.
 
 ### Phase completion and requested full runs
 
-Reserve full local suite runs for phase completion, predeployment, or an explicit owner request. Before marking a phase complete, run `Not set yet: stack pending (see product.md Open decisions)` and `Not set yet: stack pending (see product.md Open decisions)` on its completion commit and record the commit, commands, results and gaps in the pull request or a linked test report. Passing automation does not replace the phase's manual or provider acceptance gates. Ordinary changes still run targeted checks, independent verification and required CI.
+Reserve full local suite runs for phase completion, predeployment, or an explicit owner request. Before marking a phase complete, run Not set yet: stack pending ([D2](../../product.md#open-decisions)) and `Not set yet: stack pending (see product.md Open decisions)` on its completion commit and record the commit, commands, results and gaps in the pull request or a linked test report. Passing automation does not replace the phase's manual or provider acceptance gates. Ordinary changes still run targeted checks, independent verification and required CI.
 
 ## 2. Risk-based coverage
 
