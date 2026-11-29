@@ -1,6 +1,6 @@
 # Architecture
 
-Status: Proposed (2026-11-29). It covers SPEC.md M1 and becomes Accepted with [ADR 0001](decisions/0001-python-local-screen.md) and [ADR 0002](decisions/0002-local-sqlite-storage.md). Requirements are in [SPEC.md](../SPEC.md) and [product.md](../product.md); decisions are in [decisions/](decisions/README.md).
+Status: Proposed (2026-11-29) until M1 code implements it; its stack and storage choices are Accepted in [ADR 0001](decisions/0001-python-local-screen.md) and [ADR 0002](decisions/0002-local-sqlite-storage.md). It covers SPEC.md M1. Requirements are in [SPEC.md](../SPEC.md) and [product.md](../product.md); decisions are in [decisions/](decisions/README.md).
 
 ## What exists today (implemented)
 
@@ -54,7 +54,7 @@ Package `src/abacus/`. Eight modules ([ADR 0001](decisions/0001-python-local-scr
 | `transfers.py` | Card payment candidates between checking and card | No (pure) |
 | `reconcile.py` | Statement math: movement, calculated closing, difference; income and expense totals | No (pure) |
 | `export.py` | The three export files, the manifest, blocker rules, deterministic ordering and formatting | No; reads through `store` |
-| `web.py` | The local screen: server, token, pages and forms; `python -m abacus` starts it | Through `store` only |
+| `web.py` | The local screen: server, token, pages and forms; `python -m abacus` starts it through a two-line `__main__.py` | Through `store` only |
 
 Rules that keep this arrangement safe:
 
