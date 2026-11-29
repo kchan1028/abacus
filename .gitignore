@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Browser tests
+node_modules/
+playwright-report/
+test-results/
+.e2e-data/
+# Never commit real data or secrets
+.env*
+*.db

@@ -1,0 +1,11 @@
+{
+  "name": "abacus-e2e",
+  "private": true,
+  "description": "Browser tests for the Abacus local screen. The application itself is Python; this package holds test tooling only.",
+  "scripts": {
+    "test:e2e": "playwright test --pass-with-no-tests"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

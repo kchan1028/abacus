@@ -11,7 +11,9 @@ Status: Implemented (adopted 2026-11-29). How changes to Abacus are tested, who 
 | Tests for one file | `.venv/bin/python -m pytest tests/<file>.py` (Planned) |
 | Full test suite | `.venv/bin/python -m pytest` (Planned) |
 | Full check (predeployment) | `.venv/bin/python -m pytest` plus the [M1 exit checks](../../SPEC.md#m1-exit-checks-real-month-run-locally) (Planned) |
-| Local screen tests | `.venv/bin/python -m pytest tests/test_web.py` (Planned; in-process server, no browser automation) |
+| Local screen security tests | `.venv/bin/python -m pytest tests/test_web.py` (Planned; in-process, exact HTTP control) |
+| Browser tests for one file | `npx playwright test tests/e2e/<file>.spec.ts` |
+| Full browser suite | `npm run test:e2e` (passes with no tests until the screen exists) |
 | Relative links and heading anchors in tracked Markdown | `node scripts/check-doc-links.mjs` |
 
 ## 1. Pull request testing
