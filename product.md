@@ -6,6 +6,8 @@ Status: Proposed (2026-11-29). This is the only home for requirements, scope, bu
 
 Abacus is a tool that helps people prepare their tax returns. Who it is for, which jurisdictions and tax years it covers, and whether it files or only prepares are not decided yet; the owner's spec will settle them ([D1](#open-decisions)).
 
+A proposed spec is in [SPEC.md](SPEC.md) (Proposed, not approved). Until its M1 scope is approved, it is input to this brief, not a requirement; approved content moves here.
+
 ## Problem
 
 Not yet written. The owner is writing a spec; see [Open decisions](#open-decisions) D1.
