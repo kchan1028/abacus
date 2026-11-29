@@ -4,9 +4,9 @@ Status: Proposed (2026-11-29). This is the only home for requirements, scope, bu
 
 ## Product decision
 
-Abacus is a tool that helps people prepare their tax returns. Who it is for, which jurisdictions and tax years it covers, and whether it files or only prepares are not decided yet; the owner's spec will settle them ([D1](#open-decisions)).
+Abacus turns an LLC's bank and credit card statements into a reconciled ledger and a question sheet for the CPA who prepares the tax return. Scope is settled in [D1](#open-decisions).
 
-A proposed spec is in [SPEC.md](SPEC.md) (Proposed, not approved). Until its M1 scope is approved, it is input to this brief, not a requirement; approved content moves here.
+The spec is [SPEC.md](SPEC.md): its M1 scope is Approved (2026-11-29) and later sections are Proposed. Approved content moves here as each milestone is built.
 
 ## Problem
 
@@ -75,7 +75,7 @@ Unanswered questions that affect requirements. Each entry records:
 - **Provisional assumption:** none.
 - **Can proceed / blocked:** blocks all product work; documentation can proceed.
 - **Revisit when:** the owner's spec arrives.
-- **Resolution:**
+- **Resolution:** 2026-11-29: Abacus turns one LLC's checking and credit card statements into a reconciled ledger and a CPA question sheet. M1 scope is Approved in [SPEC.md](SPEC.md#2-m1--reconcile-and-export-one-month-approved-2026-11-29); requirements move here as each milestone is approved.
 
 ### D2. Technology stack
 
@@ -95,7 +95,7 @@ Unanswered questions that affect requirements. Each entry records:
 - **Provisional assumption:** none.
 - **Can proceed / blocked:** blocks collecting any real data.
 - **Revisit when:** the spec arrives, before the data model is designed.
-- **Resolution:**
+- **Resolution:** 2026-11-29, for M1: data stays on the owner's own computer, on an encrypted disk, never on a server; a manual delete-everything step removes imports, ledger data, audit history and exports. The Abacus data folder is excluded from the owner's disk backups during M1, so no copy survives the delete. Retention and purge rules wait for the CPA's answer on what must be kept (SPEC.md C7) and are decided before M2 purge work.
 
 ### D4. License
 
@@ -115,8 +115,11 @@ Unanswered questions that affect requirements. Each entry records:
 - **Provisional assumption:** preparation only; no advice, no submission (provisional, not approved).
 - **Can proceed / blocked:** can proceed under the assumption.
 - **Revisit when:** the spec arrives.
-- **Resolution:**
+- **Resolution:** 2026-11-29: preparation only. Abacus produces a ledger and questions for the CPA; it gives no advice and files nothing.
 
 ## Research baseline
 
 Dated sources that support claims in this document. Competitor capabilities, fees, and external rules are unverified unless a dated source is listed here.
+
+- 2026-11-29: practitioner articles on what CPAs want at year-end (reconciled bank and card accounts, full ledger detail, settled categories; owner draw versus expense as a common bottleneck): [CPA Practice Advisor, 2026-09-02](https://cpapracticeadvisor.com/2026/09/02/split-the-year-with-your-bookkeeper-so-tax-season-isnt-a-cleanup/), [RemoteBooks](https://www.remotebooksonline.com/blog/what-cpas-want-before-tax-season), [Zoho year-end checklist](https://www.zoho.com/us/books/academy/taxes-and-compliance/getting-your-books-tax-ready-a-year-end-accounting-checklist-for-US-small-businesses.html). Practitioner opinion, not standards.
+- 2026-11-29: nearest open-source tool, [reckon](https://github.com/cantino/reckon), converts bank CSVs into Ledger entries; it does not reconcile against statement balances.

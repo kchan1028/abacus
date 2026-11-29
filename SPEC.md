@@ -1,18 +1,43 @@
 # SPEC.md — Proposed Revision
 
-> Status: Proposed (2026-11-29), not approved. Copied from the Notion page "SPEC.md — Proposed Revision", which was reconstructed from the "SPEC.md Review — LLC Bank Statement Extractor". Cross-check against the original SPEC.md when it is available. Approve the M1 scope before treating this draft as the build contract.
+> Status: M1 scope Approved (2026-11-29, office hours). Sections 3 to 6 remain Proposed. Copied from the Notion page "SPEC.md — Proposed Revision", which was reconstructed from the "SPEC.md Review — LLC Bank Statement Extractor". Cross-check against the original SPEC.md when it is available.
 
 ## 1. Goal
 
 Abacus turns LLC bank and credit card statements into a reconciled transaction ledger and an exception list for CPA review. The first milestone proves the workflow on one real month of checking and credit card activity. Use the CPA’s feedback on that sample to finalize the year-end export.
 
-## 2. M1 — Reconcile and export one month
+## 2. M1 — Reconcile and export one month (Approved 2026-11-29)
 
-1. Import supported checking and credit card CSVs. Identify the account, statement period, filename and source row for every imported transaction. Reject unsupported layouts or invalid rows with an actionable error before committing the import.
-2. Enter each statement’s opening and closing balances manually. Show opening balance, balance movement from imported activity, calculated closing balance, statement closing balance, and the unexplained difference. Reconcile each account independently using its balance direction.
-3. Review possible duplicates, identify card payments between imported accounts, and classify expenses and other activity. Link both sides of a confirmed transfer. Keep both entries in their account reconciliation and exclude both from income and expense totals. Surface unmatched transfers for review.
-4. Export a ledger CSV and an exception list. Include account, transaction date when supplied, posted date, description, signed amount, classification, source reference, and review status. Include reconciliation differences, coverage gaps, suspected duplicates, unmatched transfers, and items awaiting user or CPA input. Clearly label exports with unresolved items.
-5. Give the CPA the sample ledger and exception list through the existing handoff process. Confirm the columns, category mapping, and which open items they want to receive before expanding to the full year.
+M1 proves the mechanics (import, reconcile, transfer matching, export) on one month and gets the CPA's verdict on columns, category mapping and exception format before full-year work. It does not prove tax readiness.
+
+### 2.1 Scope
+
+- **Accounts:** exactly two. One business checking account and one business credit card that is paid from that checking account. No savings account, payment processor or other account exists today.
+- **Formats:** each bank's standard CSV transaction export for a closed statement period. Opening and closing balances are typed in from the statement, because the CSVs do not carry them. No PDF parsing, OCR or processor files in M1.
+- **The sample month:** one closed card statement whose period contains a payment credit (the payment of the previous card statement), plus the one checking statement that contains that payment's debit. Before choosing, confirm both sides of at least one card payment fall inside these two statements; if the debit falls in a different checking period, choose another card period. Prefer, where available, a period with a refund or fee on the card and an owner draw or contribution on checking. Pick the most varied period, not the latest.
+- **Splits:** manual splits only if the chosen month contains a mixed-use charge.
+- **Out of M1:** coverage checks across many periods, processor matching, vendor or contractor data, tax summaries, re-importing CPA answers (all M2 or later).
+
+### 2.2 Workflow
+
+1. Import the two CSVs. Identify the account, statement period, filename and source row for every imported transaction. Reject unsupported layouts or invalid rows with an actionable error, leaving nothing partially imported.
+2. Enter each statement's opening and closing balances. Show opening balance, balance movement from imported activity, calculated closing balance, statement closing balance, and the unexplained difference. Reconcile each account independently using its balance direction.
+3. Review possible duplicates, match card payments between the two accounts, and classify activity. Link both sides of a confirmed transfer. Keep both entries in their account reconciliation and exclude both from income and expense totals. A card payment whose other side falls outside the imported period stays an open exception, not an error.
+4. Export three files, all labeled with the ledger revision and category mapping version, and clearly marked when unresolved items remain:
+   - **Ledger CSV:** transaction ID, account, statement period, transaction date (when supplied), posted date, description, signed amount, category, transfer link, review status, source file, source row, adjustment reference.
+   - **Reconciliation summary:** per account, opening balance, imported movement, calculated closing, statement closing, difference.
+   - **CPA question sheet** (the exception list): one row per open item with exception ID, type, account, related transaction IDs, amount, what is known, the question, the answer options, a blank CPA answer column, and whether it blocks the full-year export. Answers come back by hand in M1; re-importing them is M2.
+5. Give the CPA the three files through the existing handoff process, with the questions in [section 6](#6-open-decisions) marked "With the sample".
+
+The column lists above are provisional. Export is built and run with them; CPA answers to C1 to C3 change the columns, categories or reporting date before the full-year export.
+
+### 2.3 Open items allowed at the M1 handoff
+
+| Allowed open (goes on the question sheet) | Never allowed open (blocks the handoff) |
+|---|---|
+| Classifications waiting on the CPA: owner draw versus expense, mixed use, ambiguous tax-related payments | Any unexplained reconciliation difference |
+| Card payments unmatched only because the other side is outside the imported period | An unresolved suspected duplicate |
+| Category mapping questions | An exported amount that does not trace to a source row or documented adjustment |
 
 ### M1 acceptance criteria
 
@@ -20,6 +45,19 @@ Abacus turns LLC bank and credit card statements into a reconciled transaction l
 - A confirmed card payment contributes zero income or expense. The underlying card purchases remain in the ledger.
 - Reimporting the same files changes no counts or totals. Two legitimate purchases with the same account, date, and amount are both retained. An overlapping export surfaces ambiguous matches for review before they affect totals.
 - Each exported amount traces to the original source row or a documented adjustment. A reviewer can distinguish a balanced statement from one with missing coverage or unfinished classification.
+- A file with an invalid row imports nothing.
+- The question sheet lists every allowed-open item, and the export refuses to produce a handoff while any never-allowed-open item exists.
+
+### M1 exit checks (real month, run locally)
+
+1. Import the chosen real month for checking and card and enter statement balances. Both reconcile to the cent.
+2. The matched card payment contributes zero income or expense; the underlying purchases remain.
+3. Reimporting both files leaves counts and totals identical.
+4. Spot-check at least ten ledger rows against their source rows, including every transfer and every split.
+5. The question sheet shows every unresolved item, and nothing from the never-allowed-open column remains.
+6. The CPA receives the three files and the section 6 questions. Record pass or fail in Notion without transaction details.
+
+M1 is complete when checks 1 to 6 pass and the CPA has answered C1 and C2. Reworking the export to the CPA's confirmed columns and categories is the first M2 task. Answers to the other CPA questions can arrive during M2.
 
 ## 3. Ledger and review rules
 
@@ -44,8 +82,31 @@ Abacus turns LLC bank and credit card statements into a reconciled transaction l
 
 ## 6. Open decisions
 
-- Which accounts, statement formats, and payment processors must the first handoff cover?
-- What export columns, category mapping, and exception format does the CPA want?
-- Which accounting method, transaction-date policy, and tax-year rules apply? Who resolves ambiguous transactions?
-- What is the handoff date, and is contractor reporting part of the initial scope?
-- What source documents, audit details, and backups must be retained, and for how long?
+Each item records the owner, when an answer is needed, and what it blocks. Raised 2026-11-29.
+
+### Ask the CPA
+
+Export is built with provisional columns, so no CPA answer blocks import or the M1 export. Answers to C1 and C2 are needed to close M1, and all answers shape the full-year export.
+
+| ID | Question | Owner | When to send | Needed by | Blocks |
+|---|---|---|---|---|---|
+| C1 | Which export columns and file format do you want for the ledger and reconciliation summary? | CPA (KC asks) | Now | Closing M1 | Full-year export; M1 uses provisional columns |
+| C2 | Which category list or chart of accounts should transactions map to? | CPA (KC asks) | Now | Closing M1 | Full-year export; M1 uses provisional categories |
+| C3 | Cash basis? Should reporting use the transaction date or the posted date? | CPA (KC asks) | Now | Before the full-year export | Full-year export; both dates are stored either way |
+| C4 | Does the question-sheet format work for you, and which open items do you want to see versus have KC resolve? | CPA (KC asks) | With the sample | Before the full-year export | Full-year export |
+| C5 | How should owner draws, contributions and mixed-use charges be treated, and who resolves ambiguous ones? | CPA (KC asks) | With the sample | Before M2 | Neither; open items in M1 |
+| C6 | What is the entity's tax treatment for the tax year, and does contractor (1099) reporting apply? | CPA (KC asks) | With the sample | Before M2 planning | Neither in M1 |
+| C7 | Which source documents, audit details and backups must be kept, and for how long? | CPA (KC asks) | With the sample | Before purge behavior is built (M2) | Neither in M1 |
+| C8 | What date do you need the full-year handoff by? KC assumes the sample by January and the full year by March. | CPA (KC asks) | Now | Before M2 planning | Neither; confirms the M2 schedule |
+
+### KC decides
+
+| ID | Decision | Status | Needed by | Blocks |
+|---|---|---|---|---|
+| K1 | Accounts in scope | Decided 2026-11-29: one checking and one card | — | — |
+| K2 | Export format per account | Decided 2026-11-29: each bank's standard CSV; KC makes fabricated fixtures with the real header layout | Before import work | Import |
+| K3 | Which period is the sample | Open: pick per section 2.1, scanning card and checking statements together | Before the engineering design (it settles whether splits are in M1) | Exit checks; split scope |
+| K4 | Where Abacus runs and how M1 data is protected | Decided 2026-11-29: locally, with data only on KC's encrypted disk, excluded from disk backups, and a manual delete-everything step that also removes audit history; recorded in product.md D3. Retention-driven purge waits for C7 (M2) | — | — |
+| K5 | Command line or local screen for review and balance entry | Open: settle in the engineering design | Before reconciliation work | Reconciliation and review |
+
+Also blocking, recorded in [product.md](product.md#open-decisions): D2 (stack) blocks any code; D3 is resolved for M1 (see K4); its retention and purge part waits for C7 and blocks only M2 purge work.

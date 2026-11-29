@@ -1,6 +1,6 @@
 {
   "projectName": "Abacus",
-  "oneLine": "Helps people prepare their tax returns.",
+  "oneLine": "Turns an LLC's bank and credit card statements into a reconciled ledger and a question sheet for its CPA.",
   "repoSlug": "kchan1028/abacus",
   "ownerRole": "project owner",
   "riskAreas": "tax calculations, personal and financial data (SSNs, income, bank details), or filing deadlines",
