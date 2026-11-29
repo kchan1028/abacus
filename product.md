@@ -85,7 +85,7 @@ Unanswered questions that affect requirements. Each entry records:
 - **Provisional assumption:** none; the choice is recorded as an ADR in [docs/decisions](docs/decisions/README.md).
 - **Can proceed / blocked:** blocks code.
 - **Revisit when:** the spec arrives.
-- **Resolution:**
+- **Resolution:** 2026-11-29: Python 3 standard library with pytest, a local screen on `127.0.0.1`, and a local SQLite file ([ADR 0001](docs/decisions/0001-python-local-screen.md), [ADR 0002](docs/decisions/0002-local-sqlite-storage.md)).
 
 ### D3. Where tax data is stored
 

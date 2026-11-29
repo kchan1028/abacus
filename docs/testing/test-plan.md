@@ -6,13 +6,12 @@ Status: Implemented (adopted 2026-11-29). How changes to Abacus are tested, who 
 
 | Purpose | Command |
 |---|---|
-| Install | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
-| Typecheck | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
-| Tests for one file | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
-| Full test suite | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
-| Full check (predeployment) | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
-| Browser tests for one file | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
-| Full browser suite (predeployment) | Not set yet: stack pending ([D2](../../product.md#open-decisions)) |
+| Install | `python3 -m venv .venv && .venv/bin/pip install pytest` (Planned: works once M1 code lands) |
+| Typecheck | None: Python, no type checker in M1 |
+| Tests for one file | `.venv/bin/python -m pytest tests/<file>.py` (Planned) |
+| Full test suite | `.venv/bin/python -m pytest` (Planned) |
+| Full check (predeployment) | `.venv/bin/python -m pytest` plus the [M1 exit checks](../../SPEC.md#m1-exit-checks-real-month-run-locally) (Planned) |
+| Local screen tests | `.venv/bin/python -m pytest tests/test_web.py` (Planned; in-process server, no browser automation) |
 | Relative links and heading anchors in tracked Markdown | `node scripts/check-doc-links.mjs` |
 
 ## 1. Pull request testing
@@ -28,13 +27,65 @@ A pull request tests what it changes, not the whole application.
 
 ### Phase completion and requested full runs
 
-Reserve full local suite runs for phase completion, predeployment, or an explicit owner request. Before marking a phase complete, run Not set yet: stack pending ([D2](../../product.md#open-decisions)) and `Not set yet: stack pending (see product.md Open decisions)` on its completion commit and record the commit, commands, results and gaps in the pull request or a linked test report. Passing automation does not replace the phase's manual or provider acceptance gates. Ordinary changes still run targeted checks, independent verification and required CI.
+Reserve full local suite runs for phase completion, predeployment, or an explicit owner request. Before marking a phase complete, run `.venv/bin/python -m pytest` on its completion commit and record the commit, commands, results and gaps in the pull request or a linked test report. Passing automation does not replace the phase's manual or provider acceptance gates. Ordinary changes still run targeted checks, independent verification and required CI.
 
 ## 2. Risk-based coverage
 
 | Flow or area | What could break | Tests to run |
 |---|---|---|
 | Documentation | Broken links or anchors | `node scripts/check-doc-links.mjs` |
+| Import (`formats`, `importer`) | Partial imports, wrong signs, silent duplicates | `tests/test_formats.py`, `tests/test_importer.py` |
+| Duplicates | Dropped or doubled transactions | `tests/test_duplicates.py`, `tests/test_importer.py` |
+| Transfers and totals | Card payment counted as expense | `tests/test_transfers.py`, `tests/test_reconcile.py` |
+| Store constraints and audit | Untraceable rows, unaudited changes, splits that do not sum | `tests/test_store.py` |
+| Export | Wrong columns, nondeterministic output, handoff with blockers | `tests/test_export.py` |
+| Local screen | Other local pages acting on the data, unescaped output, logged financial text | `tests/test_web.py` |
+| Whole month | Any of the above across the full flow | `tests/test_month_flow.py` |
+
+### M1 acceptance criteria to tests (Planned)
+
+All fixtures are fabricated and live in `tests/fixtures/`. Real statements never enter the repository.
+
+| SPEC.md M1 criterion | Test | What it asserts |
+|---|---|---|
+| Both statements reconcile to the cent | `test_month_flow.py::test_fixture_month_reconciles` | Checking and card fixtures with typed balances give difference 0 |
+| A deliberately omitted row produces an unexplained difference | `test_reconcile.py::test_omitted_row_shows_difference`, `test_month_flow.py::test_omitted_row_blocks_handoff` | Removing one row gives a difference equal to its amount, and handoff is refused |
+| A confirmed card payment contributes zero income or expense; purchases remain | `test_transfers.py::test_candidate_window_and_one_to_one`, `test_reconcile.py::test_transfer_excluded_from_totals` | Both legs count in their reconciliations, neither in totals; card purchases still count as expenses |
+| Reimporting the same files changes no counts or totals | `test_importer.py::test_exact_reimport_skipped` | Second import of identical bytes writes nothing and reports the earlier import; revision unchanged |
+| Two legitimate same-account, same-date, same-amount purchases are both kept | `test_duplicates.py::test_same_file_occurrences_never_paired` | Both rows active |
+| An overlapping export surfaces ambiguous matches before they affect totals | `test_duplicates.py::test_overlap_pairs_by_occurrence`, `test_importer.py::test_reformatted_reexport_held` | 2 existing + 3 incoming same key gives 2 held, 1 active; held rows excluded from reconciliation; handoff refused until decided |
+| Each exported amount traces to a source row or documented adjustment | `test_store.py::test_untraceable_row_rejected`, `test_export.py::test_every_row_traces` | Schema refuses a row without source, parent or reason; every ledger row's source cells match the fixture |
+| A reviewer can tell a balanced statement from missing coverage or unfinished classification | `test_export.py::test_draft_manifest_lists_blockers` | Draft manifest lists missing balances, differences, held duplicates and unreviewed rows |
+| A file with an invalid row imports nothing | `test_importer.py::test_invalid_row_rolls_back`, `test_formats.py::test_reports_every_bad_row` | Database unchanged after a bad file; every bad row number reported; out-of-period rows rejected |
+| The question sheet lists every allowed-open item; export refuses handoff while a blocker exists | `test_export.py::test_question_sheet_rows`, `test_export.py::test_handoff_refused_with_blockers` | CPA questions and unmatched transfers appear once each; each blocker type alone refuses handoff |
+
+Supporting tests the design adds:
+
+| Behavior | Test |
+|---|---|
+| Header mismatch, bad date, more than two decimals rejected | `test_formats.py::test_rejects_bad_layouts` |
+| Each layout's sign rule gives the [sign convention](../architecture.md#sign-convention) | `test_formats.py::test_sign_rules` |
+| Exact-reimport hash is per account | `test_importer.py::test_same_bytes_other_account_not_skipped` |
+| Handoff refused when either account has no imported statement | `test_export.py::test_missing_statement_blocks_handoff` |
+| Totals by category type: purchase then partial refund nets in expenses; owner contribution goes to owner equity, not income | `test_reconcile.py::test_totals_by_category_type` |
+| Unmatched card payment open only when its partner window is outside the imported period; in-period unmatched blocks; no confirmed pair blocks; manual link outside the window works | `test_transfers.py::test_unmatched_allowed_only_out_of_period`, `test_export.py::test_requires_confirmed_transfer` |
+| Third download A, B, C after B confirmed duplicate of A: C held, not counted | `test_duplicates.py::test_third_download_pairs_against_active` |
+| Posted date decides membership: transaction date before the period, posted date inside, imports | `test_formats.py::test_posted_date_membership` |
+| Custom `--data` folder: import refused on an unencrypted volume; delete touches only a marked folder's own files | `test_store.py::test_data_folder_checks`, `test_web.py::test_delete_only_marked_folder` |
+| Reconciliation reports imported movement and adjustments separately | `test_reconcile.py::test_adjustments_reported_separately` |
+| Mapping question with no linked row appears on the question sheet | `test_export.py::test_unlinked_question_exported` |
+| Export filenames carry revision, mapping and mode, and stay valid when copied elsewhere | `test_export.py::test_filenames_self_identify` |
+| Each ledger row carries the source file hash prefix; two same-named files stay distinct | `test_export.py::test_same_filename_rows_distinct` |
+| Duplicate `same` / `different` decisions audited; bulk confirm only identical descriptions | `test_duplicates.py::test_decisions`, `test_store.py::test_audit_events` |
+| Split children must sum to the parent and keep its source | `test_store.py::test_split_sum_enforced` |
+| Unreviewed rows block handoff, not drafts | `test_export.py::test_unreviewed_blocks_handoff_only` |
+| Re-export of the same revision and mapping is byte-identical | `test_export.py::test_reexport_byte_identical` |
+| Token and Host checks return 403; POST without form token refused | `test_web.py::test_rejects_missing_token_and_bad_host` |
+| Descriptions are HTML-escaped on every page | `test_web.py::test_output_escaped` |
+| Request log has no query string or row text | `test_web.py::test_log_has_no_financial_text` |
+| Delete all data needs the typed confirmation | `test_web.py::test_delete_requires_confirmation` |
+
+The [M1 exit checks](../../SPEC.md#m1-exit-checks-real-month-run-locally) run by hand on a real month, locally, and are recorded without transaction details.
 
 ## 3. Independent verification
 
