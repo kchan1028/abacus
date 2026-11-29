@@ -1,6 +1,6 @@
 # Abacus
 
-Helps people prepare their tax returns.
+Turns an LLC's bank and credit card statements into a reconciled ledger and a question sheet for its CPA.
 
 ## Who it serves and the problem it solves
 
