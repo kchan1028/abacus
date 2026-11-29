@@ -6,9 +6,9 @@ Status: Implemented (adopted 2026-11-29). How changes to Abacus are tested, who 
 
 | Purpose | Command |
 |---|---|
-| Install | `python3 -m venv .venv && .venv/bin/pip install pytest` (Planned: works once M1 code lands) |
+| Install | `python3 -m venv .venv && .venv/bin/pip install pytest` |
 | Typecheck | None: Python, no type checker in M1 |
-| Tests for one file | `.venv/bin/python -m pytest tests/<file>.py` (Planned) |
+| Statement format tests | `.venv/bin/python -m pytest tests/test_formats.py` |
 | Full test suite | `.venv/bin/python -m pytest` (Planned) |
 | Full check (predeployment) | `.venv/bin/python -m pytest` plus the [M1 exit checks](../../SPEC.md#m1-exit-checks-real-month-run-locally) (Planned) |
 | Local screen security tests | `.venv/bin/python -m pytest tests/test_web.py` (Planned; in-process, exact HTTP control) |

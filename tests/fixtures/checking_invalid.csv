@@ -1,0 +1,5 @@
+Date,Description,Amount,Running Bal.
+09/02/2026,Client payment INV-1001,2500.00,7500.00
+09/31/2026,Bad date row,-1.00,7499.00
+09/05/2026,Bad amount row,-4.505,7494.50
+09/15/2026,Software subscription,-29.99,7464.51

@@ -1,0 +1,8 @@
+Description,,,,Fabricated activity
+Total credits,,,,-30.00
+Total debits,,,,42.10
+
+CardHolder Name,Account/Card Number - last 4 digits,Posting Date,Trans. Date,Reference ID,Description,Amount,MCC,Merchant Category,Transaction Type,Expense Category
+Fixture Holder,0000,08/15/2026,08/14/2026,FAKE1,Office supplies,42.10,0000,Fixture category,Purchase,Fixture expense
+Fixture Holder,0000,08/20/2026,08/19/2026,FAKE2,Card payment,-25.00,,Fixture category,Payment,Fixture expense
+Fixture Holder,0000,09/13/2026,09/12/2026,FAKE3,Office supplies refund,-5.00,0000,Fixture category,Refund,Fixture expense

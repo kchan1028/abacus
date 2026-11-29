@@ -6,12 +6,13 @@ Paths verified against `main` on 2026-11-29. When a change makes an entry untrue
 
 ## How the pieces fit
 
-No application code yet. Today the repository holds documentation, GitHub templates and workflows, and `scripts/check-doc-links.mjs`.
+`src/abacus/formats.py` parses Bank of America statement files into dated rows with integer cents and source line numbers.
 
 ## By task area
 
 | Area | Start here | Shared rules | Tests |
 |---|---|---|---|
+| Statement formats | `src/abacus/formats.py` | Parsing and sign normalization | `tests/test_formats.py` |
 | Documentation links | `scripts/check-doc-links.mjs` | None | Runs in `.github/workflows/docs.yml` |
 
 ## Constraints that are easy to miss
