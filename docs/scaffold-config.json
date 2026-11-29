@@ -1,0 +1,30 @@
+{
+  "projectName": "Abacus",
+  "oneLine": "Helps people prepare their tax returns.",
+  "repoSlug": "kchan1028/abacus",
+  "ownerRole": "project owner",
+  "riskAreas": "tax calculations, personal and financial data (SSNs, income, bank details), or filing deadlines",
+  "areaLabels": [
+    "area:calculations",
+    "area:data",
+    "area:ui",
+    "area:docs"
+  ],
+  "sharedDir": "src/shared/",
+  "commands": {
+    "install": "Not set yet: stack pending (see product.md Open decisions)",
+    "dev": "Not set yet: stack pending (see product.md Open decisions)",
+    "typecheck": "Not set yet: stack pending (see product.md Open decisions)",
+    "testFile": "Not set yet: stack pending (see product.md Open decisions)",
+    "testAll": "Not set yet: stack pending (see product.md Open decisions)",
+    "check": "Not set yet: stack pending (see product.md Open decisions)",
+    "e2eFile": "Not set yet: stack pending (see product.md Open decisions)",
+    "e2e": "Not set yet: stack pending (see product.md Open decisions)",
+    "docs": "node scripts/check-doc-links.mjs"
+  },
+  "features": [
+    "ui",
+    "db"
+  ],
+  "date": "2026-11-29"
+}
