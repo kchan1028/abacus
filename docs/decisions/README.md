@@ -42,6 +42,7 @@ Status: Proposed | Accepted | Rejected | Superseded by NNNN (<date>, <deciding r
 |---|---|---|
 | [0001](0001-python-local-screen.md) | Python standard library, local screen, eight modules | Accepted |
 | [0002](0002-local-sqlite-storage.md) | Local SQLite file outside the repository | Accepted |
+| [0003](0003-playwright-browser-tests.md) | Playwright browser tests for the local screen | Accepted |
 
 ## Decision backlog
 

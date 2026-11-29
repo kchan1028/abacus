@@ -1,0 +1,6 @@
+# PRs touching these paths need a human approval even when every check passes.
+/.github/                 @kchan1028
+/tests/                   @kchan1028
+package.json              @kchan1028
+package-lock.json         @kchan1028
+playwright.config.ts      @kchan1028

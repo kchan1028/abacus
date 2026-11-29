@@ -170,6 +170,17 @@ Determinism: rows sorted by account, posted date, source file, source row and sp
 - The request log records method, path without query string, and status only.
 - Pages: statements and balances, import, review (duplicates, transfer candidates, a classification table saved in one form), reconciliation, export, and delete all data (requires typing `DELETE`).
 
+## Browser tests
+
+[ADR 0003](decisions/0003-playwright-browser-tests.md). `playwright.config.ts` starts `python -m abacus --e2e --port 8765`. In e2e mode the screen:
+
+- takes its token from `ABACUS_E2E_TOKEN` instead of generating one, so tests can sign in;
+- creates a fresh temporary data folder and refuses any folder that carries the real-data marker;
+- skips the encryption and backup checks, which only apply to real data (CI runners have no `diskutil`);
+- serves `GET /health` for the test runner to wait on.
+
+Browser tests import only fabricated fixtures from `tests/fixtures/`. A `--e2e` start without `ABACUS_E2E_TOKEN` set refuses to run.
+
 ## Data boundaries
 
 | Data | Where | Leaves the machine? |

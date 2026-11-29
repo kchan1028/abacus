@@ -1,0 +1,37 @@
+# Merge gate for agent-pipeline: unit tests (pytest) and browser tests (Playwright) on every pull request.
+# CI runs the full suite; it catches cross-module breakage the fast local run can miss.
+name: playwright
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  playwright:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ABACUS_E2E_TOKEN: ci-e2e-token
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Python environment
+        run: python -m venv .venv && .venv/bin/pip install pytest
+      - name: Unit tests
+        run: |
+          if [ -d src/abacus ]; then .venv/bin/pip install -e . && .venv/bin/python -m pytest; else echo "No application code yet"; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --project=chromium --pass-with-no-tests
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
